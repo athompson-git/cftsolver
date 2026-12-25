@@ -48,6 +48,7 @@ Pendulum::Pendulum() {
   theta = theta_0;
   last_theta = theta_0;
   step = 0.01;
+  t = 0.0;
 }
 
 
@@ -59,6 +60,7 @@ Pendulum::Pendulum(double length, double angle, double step_size) {
   theta_0 = angle;
   theta = theta_0;
   step = step_size;
+  t = 0.0;
 }
 
 
@@ -87,8 +89,9 @@ double Pendulum::GetY() {
 
 
 void Pendulum::Update() {
+  double next_theta = (2*theta) - last_theta - pow(step, 2)*(g/l)*sin(theta);
   last_theta = theta;
-  theta = (2*theta) - last_theta - pow(step, 2)*(g/l)*sin(theta);
+  theta = next_theta;
   //std::cout << theta << std::endl;
 }
 
