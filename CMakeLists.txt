@@ -11,6 +11,6 @@ add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/Source/Fields)
 
 
 add_executable(${PROJECT_NAME} ${CMAKE_CURRENT_SOURCE_DIR}/Source/main.cpp)
-#target_link_libraries(${CMAKE_CURRENT_SOURCE_DIR} FieldsLib) 
+target_link_libraries(${PROJECT_NAME} FieldsLib)
 
 

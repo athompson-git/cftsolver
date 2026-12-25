@@ -8,7 +8,7 @@
 
 class ComplexScalarField {
 public:
-    InitializeField(int Nx, int Ny);
+    ComplexScalarField(int Nx, int Ny);
 
     int Nx, Ny;
     std::vector<std::complex<double>> phi;   // scalar field
