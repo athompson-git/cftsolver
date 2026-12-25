@@ -123,9 +123,9 @@ void ELScalarYukawa::PushScalarYukawa() {
                 -PsiStar.mass * PsiStar.mass * PsiStar.Get(i,j)) * dt * dt;
 
             // define push from interaction terms
-            float int_push_phi = -coupling*(PsiStar.Get(i,j)*Psi.Get(i,j)).real();
-            complex<float> int_push_psi = -coupling * Phi.Get(i,j) * Psi.Get(i,j);
-            complex<float> int_push_psi_star = -coupling * Phi.Get(i,j) * PsiStar.Get(i,j);
+            float int_push_phi = -coupling*(PsiStar.Get(i,j)*Psi.Get(i,j)).real() * dt * dt;
+            complex<float> int_push_psi = -coupling * Phi.Get(i,j) * Psi.Get(i,j) * dt * dt;
+            complex<float> int_push_psi_star = -coupling * Phi.Get(i,j) * PsiStar.Get(i,j) * dt * dt;
 
 
             Phi.Push(i,j,kg_push + int_push_phi);
