@@ -63,7 +63,7 @@ void framebuffer_size_callback(GLFWwindow* window, int width, int height)
 int main() {
     // Initialize the field data
     int n_grid = 20;
-    int n_verts = 3 * n_grid * n_grid;
+    int n_verts = n_grid * n_grid;  // 3 floats per vertex
     RealScalarField phi(n_grid, 0.001, 2.0);
     phi.InitWavePacket(2, 2, 0.5f, 0.5f, 0.0, 0.0);
 
@@ -146,7 +146,7 @@ int main() {
 
     glBindBuffer(GL_ARRAY_BUFFER, VBO);
     glBufferData(GL_ARRAY_BUFFER,
-                 vertices.size(),
+                 vertices.size() * sizeof(float),
                  vertices.data(),
                  GL_DYNAMIC_DRAW);  // changed to DYNAMIC_DRAW
 
@@ -178,6 +178,12 @@ int main() {
 
         // update field content
         euler_lagrange.PushFreeMassiveScalar(phi);
+
+        // send the new vertices to the GPU
+        glBindBuffer(GL_ARRAY_BUFFER, VBO);
+        glBufferSubData(GL_ARRAY_BUFFER, 0,
+                        phi.GetVertices().size() * sizeof(float),
+                        phi.GetVertices().data());
 
         glfwSwapBuffers(window);
         glfwPollEvents();

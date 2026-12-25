@@ -1,7 +1,7 @@
 #include "fields.h"
 #include <cmath>
 
-ComplexScalarField::InitializeField(int Nx_, int Ny_) : Nx(Nx_), Ny(Ny_) {
+ComplexScalarField::ComplexScalarField(int Nx_, int Ny_) : Nx(Nx_), Ny(Ny_) {
     phi.resize(Nx*Ny, {0.0, 0.0});
     phiDot.resize(Nx*Ny, {0.0, 0.0});
 }

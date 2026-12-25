@@ -72,12 +72,16 @@ public:
     const std::vector<float>& GetVertices() const { return vertices; }
     void UpdateVertex(int i, int j);
 
-    // rotate layers once per time step
+    // rotate layers once per time step, then refresh the vertex list
     void RotatePlanes() {
         int tmp = past;
         past = present;
         present = future;
         future = tmp;
+
+        for (int i=0; i<n; i++) {
+            for (int j=0; j<n; j++) { UpdateVertex(i,j); }
+        }
     }
 
 private:
@@ -141,10 +145,9 @@ float RealScalarField::GetPast(int i, int j) {
 }
 
 void RealScalarField::Push(int i, int j, float new_value) {
-    // Push new values to the future plane and update the vertex list
+    // Push new values to the future plane
     auto *p = GetPlane(future);
     (*p)[i][j] = new_value;
-    UpdateVertex(i,j);
 }
 
 void RealScalarField::InitWavePacket(int kx, int ky, float sigma_x,
@@ -156,21 +159,21 @@ void RealScalarField::InitWavePacket(int kx, int ky, float sigma_x,
     auto *present_plane = GetPlane(present);
 
     // dispersion relation for integer wavenumber
-    float omega = sqrt(pow(mass, 2) + pow(kx*fields::pi, 2) \
-                                    + pow(ky*fields::pi, 2));
+    float omega = sqrt(pow(mass, 2) + pow(2*kx*fields::pi, 2) \
+                                    + pow(2*ky*fields::pi, 2));
     for (int i=0; i<n; i++) {
         for (int j=0; j<n; j++) {
             float x = GetX(i);
             float y = GetY(j);
             (*past_plane)[i][j] = fields::cos_wave(x, x0, kx, 1.0f) \
                                 * fields::cos_wave(y, y0, ky, 1.0f) \
-                                * fields::wrapped_gaussian(x, x0, sigma_x) \
-                                * fields::wrapped_gaussian(y, y0, sigma_y);
+                                * fields::wrapped_gaussian(x, x0, sigma_x, 1.0f) \
+                                * fields::wrapped_gaussian(y, y0, sigma_y, 1.0f);
             (*present_plane)[i][j] = fields::cos_wave(x, x0, kx, 1.0f) \
                                 * fields::cos_wave(y, y0, ky, 1.0f) \
-                                * fields::wrapped_gaussian(x, x0, sigma_x) \
-                                * fields::wrapped_gaussian(y, y0, sigma_y) \
-                                * (1 - omega * omega * dt * dt); 
+                                * fields::wrapped_gaussian(x, x0, sigma_x, 1.0f) \
+                                * fields::wrapped_gaussian(y, y0, sigma_y, 1.0f) \
+                                * (1 - 0.5f * omega * omega * dt * dt); 
 
             // update the vertex on init
             UpdateVertex(i,j);
@@ -179,9 +182,10 @@ void RealScalarField::InitWavePacket(int kx, int ky, float sigma_x,
 }
 
 void RealScalarField::UpdateVertex(int i, int j) {
-    vertices[i * n + j] = GetX(i);
-    vertices[i * n + j + 1] = GetY(j);
-    vertices[i * n + j + 2] = Get(i,j);
+    int idx = 3 * (i * n + j);
+    vertices[idx] = GetX(i);
+    vertices[idx + 1] = GetY(j);
+    vertices[idx + 2] = Get(i,j);
 }
 
 float RealScalarField::Del2X(int i, int j) {

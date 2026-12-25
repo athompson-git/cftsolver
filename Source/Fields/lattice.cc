@@ -18,8 +18,8 @@ class Lattice2D {        // The class
     double deltaX;
     double deltaT;
 
-    // Set pointer for lattice array
-    float* lattice = new float[GRID_DEPTH];
+    // Lattice array
+    vector<float> lattice = vector<float>(GRID_DEPTH);
 
     Lattice2D(); // default constructor
     Lattice2D(double dt, double dx); // Constructor declaration
@@ -76,9 +76,9 @@ class Lattice4D {        // The class
     double deltaT;
 
     // Allocate memory for 3d lattice array of size latticeSize^3
-    float* latticeThen = new float[N_POINTS];
-    float* latticeNow = new float[N_POINTS];
-    float* latticeNext = new float[N_POINTS];
+    vector<float> latticeThen = vector<float>(N_POINTS);
+    vector<float> latticeNow = vector<float>(N_POINTS);
+    vector<float> latticeNext = vector<float>(N_POINTS);
 
     Lattice4D(); // default constructor
     Lattice4D(double dt, double dx); // Constructor declaration

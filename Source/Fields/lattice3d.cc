@@ -33,9 +33,9 @@ class Lattice3D {        // The class
     double deltaT;
 
     // Allocate memory for 3d lattice array of size latticeSize^3
-    float* latticeThen = new float[N_POINTS];
-    float* latticeNow = new float[N_POINTS];
-    float* latticeNext = new float[N_POINTS];
+    vector<float> latticeThen = vector<float>(N_POINTS);
+    vector<float> latticeNow = vector<float>(N_POINTS);
+    vector<float> latticeNext = vector<float>(N_POINTS);
 
     Lattice3D(); // default constructor
     Lattice3D(double dt, double dx); // Constructor declaration
