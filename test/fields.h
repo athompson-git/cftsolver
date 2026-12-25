@@ -9,13 +9,13 @@ constexpr float pi = 3.14159265358979323846;
 
 // Periodic boundary waves and gaussian
 
-float wrapped_gaussian(float x, float mu, float sigma) {
+float wrapped_gaussian(float x, float mu, float sigma, float l) {
     return (1 / sigma / sqrt(2*pi)) \
-            * ( exp(-pow(x - mu - 4*pi, 2) / (2 * pow(sigma, 2))) \
-                + exp(-pow(x - mu - 2*pi, 2) / (2 * pow(sigma, 2))) \
+            * ( exp(-pow(x - mu - 2*l, 2) / (2 * pow(sigma, 2))) \
+                + exp(-pow(x - mu - l, 2) / (2 * pow(sigma, 2))) \
                 + exp(-pow(x - mu, 2) / (2 * pow(sigma, 2))) \
-                + exp(-pow(x - mu + 2*pi, 2) / (2 * pow(sigma, 2))) \
-                + exp(-pow(x - mu + 4*pi, 2) / (2 * pow(sigma, 2))) );
+                + exp(-pow(x - mu + l, 2) / (2 * pow(sigma, 2))) \
+                + exp(-pow(x - mu + 2*l, 2) / (2 * pow(sigma, 2))) );
 }
 
 float cos_wave(float x, float mu, int kx, float l) {
